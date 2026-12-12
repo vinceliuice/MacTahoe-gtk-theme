@@ -5423,9 +5423,9 @@ window {
     border-radius: $wm_radius;
     outline: 1px solid $highlight_color;
     outline-offset: -1px;
-    box-shadow: 0 3px 6px RGB(0 0 0 / 15%),
-                0 7px 24px RGB(0 0 0 / 12%),
-                0 12px 32px RGB(0 0 0 / 8%),
+    box-shadow: 0 3px 6px rgba(black, 0.15),
+                0 7px 24px rgba(black, 0.12),
+                0 12px 32px rgba(black, 0.08),
                 $wm_outline;
     margin: 0;
 
@@ -5433,8 +5433,8 @@ window {
       transition: $shadow_transition;
       // the transparent shadow here is to enforce that the shadow extents don't
       // change when we go to backdrop, to prevent jumping windows
-      box-shadow: 0 3px 6px RGB(0 0 0 / 10%),
-                  0 7px 24px RGB(0 0 0 / 6%),
+      box-shadow: 0 3px 6px rgba(black, 0.1),
+                  0 7px 24px rgba(black, 0.06),
                   0 12px 32px transparent,
                   $wm_outline;
     }
