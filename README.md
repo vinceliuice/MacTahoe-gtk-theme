@@ -192,6 +192,11 @@ The following extensions are known to be incompatible (as of now):
 - Desaturate Windows
 - "AppIndicator and KStatusNotifierItem Support"
 
+#### Dock and window corners on GNOME 42
+
+- **Dark rectangle around a rounded dock.** If you use Ubuntu Dock with Blur My Shell, try turning off blur for Dash to Dock in Blur My Shell's preferences. Leave panel and overview blur enabled. Check the dock against a light wallpaper to see whether the extra rectangle disappears.
+- **Rounded title bar but square bottom corners.** With server-side decorations, the theme can round the title bar while the application still draws a rectangular surface below it. The `--round` option controls maximized window styling. For normal windows, a compositor extension such as [Rounded Window Corners](https://extensions.gnome.org/extension/5237/rounded-window-corners/) can clip the entire window. Check compatibility with your Shell version and blur settings before enabling it.
+
 #### - Install blur-my-shell version
 
 [blur-my-shell](https://extensions.gnome.org/extension/3193/blur-my-shell)
