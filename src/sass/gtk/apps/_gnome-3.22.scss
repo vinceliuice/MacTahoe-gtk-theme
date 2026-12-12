@@ -199,82 +199,33 @@ $nautilus_sidebar_image: image($dark_sidebar_bg);
           opacity: 0.85;
         }
 
-        // row style
-        @if $nautilus_style == "stable" {
-          margin: 0 0;
+        border-radius: $bt_radius;
+        margin: 0 6px;
 
-          &:hover {
-            transition: background-image 0;
-            background-repeat: no-repeat;
-            background-color: transparent;
-            background-position: left center;
-            background-size: $nautilus_sidebar_size 28px;
-            background-image: -gtk-scaled(
-              url("assets/sidebar-view-hover-#{$nautilus_sidebar_size}#{$asset_suffix}.png"),
-              url("assets/sidebar-view-hover-#{$nautilus_sidebar_size}#{$asset_suffix}@2.png")
-            );
-          }
-
-          &:active,
-          &:active:hover {
-            outline: none;
-            transition: background-image ease-out 200ms;
-            background-repeat: no-repeat;
-            background-color: transparent;
-            background-position: left center;
-            background-size: $nautilus_sidebar_size 28px;
-            background-image: -gtk-scaled(
-              url("assets/sidebar-view-active-#{$nautilus_sidebar_size}#{$asset_suffix}.png"),
-              url("assets/sidebar-view-active-#{$nautilus_sidebar_size}#{$asset_suffix}@2.png")
-            );
-          }
-
-          &:selected.has-open-popup,
-          &:selected,
-          &:selected:hover {
-            outline: none;
-            color: $fg_color;
-            transition: background-image ease-out 200ms;
-            background-repeat: no-repeat;
-            background-position: left center;
-            background-size: $nautilus_sidebar_size 28px;
-            background-color: transparent;
-            background-image: -gtk-scaled(
-              url("assets/sidebar-view-checked-#{$nautilus_sidebar_size}#{$asset_suffix}.png"),
-              url("assets/sidebar-view-checked-#{$nautilus_sidebar_size}#{$asset_suffix}@2.png")
-            );
-
-            &,
-            label {
-              color: $fg_color;
-            }
-          }
-        } @else {
-          border-radius: $bt_radius;
-          margin: 0 6px;
+        @if $nautilus_style != "stable" {
           padding: 2px 4px;
+        }
 
-          &:hover {
-            background-color: gtkalpha($fg_color, 0.1);
-          }
+        &:hover {
+          background-color: gtkalpha($fg_color, 0.1);
+        }
 
-          &:active,
-          &:active:hover {
-            transition: background-color ease-out 200ms;
-            background-color: gtkalpha($fg_color, 0.2);
-          }
+        &:active,
+        &:active:hover {
+          transition: background-color ease-out 200ms;
+          background-color: gtkalpha($fg_color, 0.2);
+        }
 
-          &:selected.has-open-popup,
-          &:selected,
-          &:selected:hover {
+        &:selected.has-open-popup,
+        &:selected,
+        &:selected:hover {
+          color: $fg_color;
+          transition: background-color ease-out 200ms;
+          background-color: $sidebar_theme_color;
+
+          &,
+          label {
             color: $fg_color;
-            transition: background-color ease-out 200ms;
-            background-color: $sidebar_theme_color;
-
-            &,
-            label {
-              color: $fg_color;
-            }
           }
         }
 
