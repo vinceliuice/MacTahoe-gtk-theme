@@ -287,6 +287,17 @@
   border: none;
   background-color: transparent;
 
+  // The submit button and spinner share a well over the end of the entry.
+  .login-dialog-prompt-entry-area .login-dialog-prompt-entry {
+    &:ltr { padding-right: 2.5em !important; }
+    &:rtl { padding-left: 2.5em !important; }
+  }
+
+  .login-dialog-default-button-well {
+    &:ltr { margin-right: 0.5em; }
+    &:rtl { margin-left: 0.5em; }
+  }
+
   StEntry {
     selection-background-color: $primary_color;
     selected-background-color: $primary_color;
@@ -329,6 +340,25 @@
 
     &:hover, &:focus { background-color: $divider_color; }
     &:active { background-color: $track_color; }
+  }
+}
+
+.login-dialog-button {
+  &.next-button,
+  &.login-dialog-auth-menu-button,
+  &.a11y-button {
+    @extend %osd_button;
+    border-radius: $circular_radius;
+
+    StIcon {
+      icon-size: $scalable_icon_size;
+      -st-icon-style: symbolic;
+    }
+  }
+
+  &.login-dialog-auth-menu-button,
+  &.a11y-button {
+    padding: $scaled_padding * 2;
   }
 }
 
