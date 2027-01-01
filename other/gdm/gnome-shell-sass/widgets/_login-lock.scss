@@ -22,6 +22,17 @@ $_gdm_dialog_width: 25em;
     width: $_gdm_dialog_width;
     spacing: $base_padding * 1.5;
   }
+
+  // The submit button and spinner share a well over the end of the entry.
+  .login-dialog-prompt-entry-area .login-dialog-prompt-entry {
+    &:ltr { padding-right: 2.5em; }
+    &:rtl { padding-left: 2.5em; }
+  }
+
+  .login-dialog-default-button-well {
+    &:ltr { margin-right: 0.5em; }
+    &:rtl { margin-left: 0.5em; }
+  }
 }
 
 @mixin remove_hc_inset() {
@@ -47,15 +58,22 @@ $_gdm_dialog_width: 25em;
 // buttons on login screen
 .login-dialog-button {
 
+  &.next-button,
   &.a11y-button,
   &.cancel-button,
   &.switch-user-button,
+  &.login-dialog-auth-menu-button,
   &.login-dialog-session-list-button {
     @extend .icon-button;
     @extend %lockscreen_button;
     padding: to_em(16px);
     border-radius: 1000px;
     &:focus { @include remove_hc_inset(); }
+  }
+
+  &.next-button {
+    background-color: transparent;
+    padding: 0;
   }
 
   &.cancel-button {
